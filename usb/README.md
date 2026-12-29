@@ -31,7 +31,7 @@ Use: unpack a package to the top level of a stick with an MBR partition table an
 - It copies all nine partitions Linux sees (`mtd0` to `mtd8`), and `/data` and `/system/etc` as tar files. These two folders are all that the installer changes. The first 1.25 MiB of the flash can't be read from Linux.
 - `/data` and `/system` are read-only while it copies, so the flash stays still. `/system/etc` is always in use and stays writable.
 - Each file is compared with a fresh read of the flash, after the stick was unmounted and mounted again. What differs is copied again, four times at most.
-- Light: white blinking while copying, steady green when it is done and the stick is released, fast red blinking if it failed.
+- LED on the back: white blinking while copying, steady green when it is done and the stick is released, fast red blinking if it failed.
 - An earlier backup is never overwritten. A folder that ends in `-unfinished` is not a backup.
 - `tools/savetree.c` writes the tar files, because the speaker's BusyBox can only unpack them. `tools/build.sh` compiles it.
 - Never publish a backup: it holds Sharp's software, and possibly Wi-Fi passwords and pairing keys.
@@ -39,12 +39,12 @@ Use: unpack a package to the top level of a stick with an MBR partition table an
 
 ## The restore stick
 
-- `stereo-restore.txt` on the stick must name the backup folder, such as `RESTORE=a1b2c3`. The name is taken out when the restore is done, so a stick left in does nothing at the next power-on.
+- `stereo-restore.txt` on the stick must name the backup folder, such as `RESTORE=0ea1b2`, where `0e` is constant, and `a1b2` is the unique ID stored in the firmware. It is the same to the ID on bluetooth connection on original software. The name is taken out when the restore is done, so a stick left in does nothing at the next power-on.
 - Before it changes anything it copies the two tar files to memory and checks: same speaker, same firmware, SHA-512, and that the start scripts are in the backup.
 - It removes the stereo start file first, so a speaker that loses power halfway starts as stock. Starting with the stick again finishes the job.
 - `tools/puttree.c` replaces each file in one step, removes what the backup doesn't have, and then compares everything. It leaves alone what is already right, sockets, and the three state files of the stock software. `tools/build.sh` compiles it.
 - It writes files only, never raw flash, the bootloader, the kernel or the rest of `/system`. The `.bin` files of a backup are not used.
-- Light: yellow blinking while it works, green and blue in turn when done, fast red blinking if it failed.
+- LED on the back: yellow blinking while it works, green and blue in turn when done, fast red blinking if it failed.
 - `test/restore.sh` tests it on simulated speakers, with a power cut before every single change.
 
 ## What the stereo software must provide
