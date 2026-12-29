@@ -68,7 +68,7 @@ Play around for a day or so before you install it.
 
 ## 4. Install it
 
-Package: `stereo-install-….zip`. Use the same stick. Start with the **second** speaker, so that a problem doesn't hit both.
+Package: `stereo-install-….zip`. Use the same stick. Start with the only one speaker before installing it to another, so that a problem doesn't hit both.
 
 1. Unplug the second speaker. Put the stick in and plug the power in.
 2. **Don't cut the power** until you hear the two rising notes. Then take the stick out.
@@ -101,7 +101,7 @@ The button no longer starts pairing with a Sharp TV.
 | Green or blue, with a short red blip | The second speaker is missing |
 | Yellow, slow blinking | Home Wi-Fi isn't available. Join the speakers' own network to fix it |
 | Yellow, fast blinking | No home Wi-Fi is set yet |
-| Purple, blinking | Phones can find the speaker and pair |
+| Purple | Phones can find the speaker and pair |
 | Red, short blink every 2 seconds | This speaker is looking for the other one |
 | Red, blinking for a few seconds | The Wi-Fi password was refused |
 | Red, fast blinking | Sound could not be started |
