@@ -1,0 +1,4 @@
+#!/bin/sh
+# time runs four times faster here
+case $1 in 30|60) T=2 ;; 0.*) T=0.1 ;; 1) T=0.25 ;; 2) T=0.5 ;; 4) T=1 ;; 5) T=1.25 ;; *) T=$1 ;; esac
+exec busybox sleep $T

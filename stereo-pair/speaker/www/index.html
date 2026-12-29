@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sharp Stereo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='11' height='26' rx='3' fill='%23b5542b'/%3E%3Crect x='18' y='3' width='11' height='26' rx='3' fill='%23b5542b'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f1ed;--card:#fff;--ink:#22201d;--soft:#6a645c;--line:#ddd8cf;--accent:#a5461f;--on:#fff;--fill:#ece8e1;--warn:#fbeed3;--warnink:#5d4207;--ok:#2f7d4a}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#efeae2;--soft:#a69e93;--line:#3a3631;--accent:#ee8a5e;--on:#211008;--fill:#2e2b27;--warn:#3d3013;--warnink:#f6dfae;--ok:#74c391}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:26px;line-height:1.2;margin:4px 0;letter-spacing:-.02em;overflow-wrap:anywhere}
+h2{font-size:18px;margin:0 0 4px}
+h3{font-size:15px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.soft{color:var(--soft);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.row+.row{margin-top:8px}
+.row>span{min-width:0}
+button,.button{font:inherit;font-weight:600;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--fill);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:disabled,input:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}
+.buttons button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.buttons button{overflow-wrap:anywhere;text-align:left}
+.buttons button.plain{background:none}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.modes button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:12px 14px;background:none}
+.modes small{font-weight:400;color:var(--soft);font-size:13px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere;max-width:100%}
+.modes button[aria-pressed=true]{border:2px solid var(--accent);padding:11px 13px}
+.note{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 14px;margin-top:10px}
+.note b{display:block}
+.note a{color:inherit;font-weight:600;padding:6px 0;overflow-wrap:anywhere}
+.eq{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;margin:14px -6px 10px;touch-action:pan-y}
+.eq label{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.eq input{writing-mode:vertical-lr;direction:rtl;width:32px;height:170px;margin:6px 0;touch-action:none}
+.eq output{color:var(--ink);font-weight:600}
+input[type=range]{accent-color:var(--accent)}
+.wide{width:100%;height:36px;margin:0;display:block}
+.mid{width:2px;height:6px;margin:-4px auto 0;background:var(--soft);border-radius:1px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);flex:none;margin:0}
+input[type=text],input[type=password],select.wide{font:inherit;width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:14px;margin-bottom:4px}
+.nets{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.nets li{border-bottom:1px solid var(--line)}
+.nets button{width:100%;background:none;border:0;border-radius:0;justify-content:space-between;gap:12px;padding:10px 4px;font-weight:500;text-align:left}
+.nets button span:first-child{overflow-wrap:anywhere;min-width:0}
+.nets .soft{white-space:nowrap}
+.error{color:var(--accent);font-weight:600;margin:8px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td{border-top:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+td:first-child{font-weight:600;width:44%}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details[open] summary{margin-bottom:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:7px}
+.dot.bad{background:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1 id="name">Sharp Stereo</h1>
+  <div class="soft" id="status" role="status"><span class="dot bad"></span>Looking for the speakers…</div>
+</header>
+<div id="notes" aria-live="polite"></div>
+
+<section id="s-mode" hidden>
+  <h2>Mode</h2>
+  <p class="soft">A short press on the PAIR button switches it too. The speakers take up to a minute.</p>
+  <div class="modes">
+    <button id="m-local" aria-pressed="false">Local<small id="m-local-t"></small></button>
+    <button id="m-standalone" aria-pressed="false">Standalone<small id="m-own-t"></small></button>
+  </div>
+</section>
+
+<section id="s-sound" hidden>
+  <div class="row"><h2>Sound</h2><label class="row"><span>Equaliser</span><input type="checkbox" id="eq-on"></label></div>
+  <div class="eq" id="eq"></div>
+  <div class="buttons" id="presets"></div>
+  <h3 id="mine-h" hidden>Your presets</h3>
+  <div class="buttons" id="mine" hidden></div>
+  <div class="buttons" id="keep-b" style="margin-top:8px"><button class="plain" id="keep-open">Save as preset</button><button class="plain" id="del-open" hidden>Delete a preset</button></div>
+  <form id="keep" hidden>
+    <label class="field"><span>Name for this equaliser setting</span><input type="text" id="keep-name" maxlength="32" autocomplete="off"></label>
+    <div class="buttons"><button class="main" id="keep-save">Save</button><button type="button" id="keep-no">Cancel</button></div>
+  </form>
+  <p class="error" id="keep-e" role="alert"></p>
+  <h3 id="bal-h">Balance</h3>
+  <input class="wide" type="range" id="balance" min="-100" max="100" step="5" aria-labelledby="bal-h">
+  <div class="mid"></div>
+  <div class="ends"><span>Left</span><span id="bal-t"></span><span>Right</span></div>
+  <label class="row" style="margin-top:14px"><span>Swap left and right</span><input type="checkbox" id="swap"></label>
+  <h3 id="lat-h">Bluetooth delay</h3>
+  <input class="wide" type="range" id="latency" min="60" max="500" step="10" aria-labelledby="lat-h">
+  <div class="ends"><span id="lat-t"></span></div>
+  <p class="soft" style="margin-top:6px">Lower keeps films in step with the picture. Raise it if Bluetooth crackles.</p>
+  <h3 id="ap-h">AirPlay delay</h3>
+  <select class="wide" id="ap-delay" aria-labelledby="ap-h">
+    <option value="300">0.3 s: fastest, needs very good Wi-Fi</option>
+    <option value="500">0.5 s: fast</option>
+    <option value="1000">1 s: for weak Wi-Fi</option>
+    <option value="2000">2 s: Apple's standard, for films</option>
+  </select>
+  <p class="soft" style="margin-top:6px">How long play and skip take. Choose 1 s if AirPlay drops out, and 2 s if sound comes before the picture. A change disconnects AirPlay, so pick the speakers on your phone again.</p>
+</section>
+
+<section id="s-wifi" hidden>
+  <h2>Home Wi-Fi</h2>
+  <p class="soft" id="home-t"></p>
+  <div class="buttons"><button id="scan">Choose a network</button><button id="other-net">Type a name</button><button id="forget" hidden>Forget</button></div>
+  <ul class="nets" id="nets" hidden></ul>
+  <form id="join" hidden>
+    <label class="field"><span>Network name</span><input type="text" id="ssid" maxlength="32" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+    <label class="field"><span>Password</span><input type="password" id="pw" maxlength="64" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+    <label class="row"><span>Show password</span><input type="checkbox" id="pw-show"></label>
+    <p class="soft">The speakers leave their current network to try this one. If it doesn't work, they come back by themselves and this page says why.</p>
+    <button class="main">Connect the speakers</button>
+    <p class="error" id="join-e" role="alert"></p>
+  </form>
+</section>
+
+<section id="s-own" hidden>
+  <h2>The speakers' own network</h2>
+  <p class="soft">Used in standalone mode, and as a way in when your home Wi-Fi is gone.</p>
+  <details id="own-d"><summary>Change name or password</summary>
+  <form id="own">
+    <label class="field"><span>Network name</span><input type="text" id="own-ssid" maxlength="32" autocapitalize="none" spellcheck="false" autocomplete="off"></label>
+    <label class="field"><span>New password, 8 characters or more</span><input type="text" id="own-pw" maxlength="63" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+    <button class="main">Save</button>
+    <p class="error" id="own-e" role="alert"></p>
+  </form></details>
+</section>
+
+<section id="s-speakers" hidden>
+  <h2>Speakers</h2>
+  <div class="row"><span id="sp-1"></span><button id="id-1">Flash</button></div>
+  <div class="row"><span id="sp-2"></span><button id="id-2">Flash</button></div>
+  <p class="soft" id="addr"></p>
+  <p class="soft" style="margin-top:8px">Flash blinks that speaker's light white for a few seconds.</p>
+  <h3>Name shown in AirPlay</h3>
+  <form class="row" id="rename"><input type="text" id="new-name" maxlength="40" aria-label="Name shown in AirPlay"><button>Save</button></form>
+  <p class="error" id="rename-e" role="alert"></p>
+  <h3>Bluetooth</h3>
+  <p class="soft">Disconnects the current phone and makes the first speaker visible to every phone for 2 minutes, like holding the button for 2 seconds. A phone that was paired before connects without this.</p>
+  <button id="pair">Pair a phone</button>
+  <h3>If something is wrong</h3>
+  <p class="soft">The report has logs and technical facts, without passwords, network names or addresses.</p>
+  <div class="buttons"><a class="button" href="/api/v1/report" download id="rep-1">Report, this speaker</a><a class="button" id="rep-2" download hidden>Report, other speaker</a></div>
+</section>
+
+<section>
+  <details><summary>Button and light</summary>
+  <h3>PAIR button, on either speaker</h3>
+  <table>
+    <tr><td>Short press</td><td>Switches between local and standalone</td></tr>
+    <tr><td>Hold 2 seconds, release</td><td>Disconnects the phone and shows the speaker to every phone for 2 minutes</td></tr>
+    <tr><td>Hold 10 seconds</td><td>Forgets the Wi-Fi settings and starts the speakers' own network with its first password. Sound settings stay.</td></tr>
+  </table>
+  <h3>Light</h3>
+  <table>
+    <tr><td>Green</td><td>Local mode, connected</td></tr>
+    <tr><td>Blue</td><td>Standalone mode, own network is on</td></tr>
+    <tr><td>Green or blue, blinking</td><td>Connecting in that mode</td></tr>
+    <tr><td>Green or blue with a red blip</td><td>The second speaker is missing</td></tr>
+    <tr><td>Yellow, slow blinking</td><td>Home Wi-Fi is not available. Join the speakers' own network to fix it.</td></tr>
+    <tr><td>Yellow, fast blinking</td><td>No home Wi-Fi is set yet</td></tr>
+    <tr><td>Red, short blink every 2 seconds</td><td>This speaker is looking for the other one</td></tr>
+    <tr><td>Red, blinking for a few seconds</td><td>The Wi-Fi password was refused</td></tr>
+    <tr><td>Red, fast blinking</td><td>Sound could not be started</td></tr>
+    <tr><td>Purple, blinking</td><td>Phones can find the speaker and pair</td></tr>
+    <tr><td>Red and white</td><td>Wi-Fi settings are being reset</td></tr>
+    <tr><td>White, blinking</td><td>Showing which speaker it is</td></tr>
+  </table></details>
+  <p class="soft" id="ver" style="margin:10px 0 0"></p>
+</section>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const show = (id, on) => { $(id).hidden = !on }
+const text = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t }
+let st = null, lost = 0, moving = null, soundTimer = 0, touched = 0, picking = false
+const presets = {
+  Flat: [0,0,0,0,0,0,0,0,0], 'More bass': [5,4,2,0,0,0,0,0,0], 'Less bass': [-6,-4,-2,0,0,0,0,0,0],
+  Voices: [-4,-2,0,1,3,3,2,0,-1], Brighter: [0,0,0,0,0,1,2,3,4]
+}
+const wifiErrors = {
+  'wrong-password': n => ['The password for ' + n + ' was refused', 'Check capital letters and try again.'],
+  'not-found': n => [n + ' was not found', 'Check the name, and that the router is on and near enough.'],
+  'no-address': n => [n + ' gave the speakers no address', 'The router accepted the password but did not answer after that. Restarting it usually helps.'],
+  refused: n => [n + ' refused the speakers', 'The router may block new devices or only allow WPA3.']
+}
+const wifiError = (e, n) => (wifiErrors[e] || (n => ['The speakers could not join ' + n, 'Reason: ' + e + '.']))(n)
+
+async function api(path, body, method) {
+  const c = new AbortController, t = setTimeout(() => c.abort(), 6000)
+  try {
+    const r = await fetch('/api/v1/' + path, body || method ? {method: method || 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body || {}), signal: c.signal} : {signal: c.signal})
+    const j = await r.json()
+    if (!r.ok) throw Object.assign(new Error(j.message), {api: j.error})
+    return j
+  } finally { clearTimeout(t) }
+}
+// the speakers refuse a network change the second one would miss; pressing again goes on without it
+const anyway = {}
+async function sendNet(form, path, body, errorId) {
+  const b = $(form).querySelector('.main'), label = b.dataset.label || (b.dataset.label = b.textContent)
+  if (anyway[form]) body.even_if_other_speaker_is_off = true
+  text(errorId, ''); b.textContent = label; anyway[form] = false
+  try { const j = await api(path, body); draw(j); return true }
+  catch (e) { text(errorId, said(e)); if (e.api === 'second-speaker-offline') { anyway[form] = true; b.textContent = 'Go on without it' } return false }
+}
+const said = e => e.api ? e.message : 'The speakers did not answer. Check that this device is on the same network as they are.'
+async function send(path, body, method, errorId) {
+  if (errorId) text(errorId, '')
+  try { const j = await api(path, body, method); if (j.mode) draw(j); return true }
+  catch (e) { if (errorId) text(errorId, said(e)); else flash(said(e)); return false }
+}
+let flashed = '', flashTimer
+function flash(t) { flashed = t; clearTimeout(flashTimer); flashTimer = setTimeout(() => { flashed = ''; notes() }, 6000); notes() }
+
+/* ---- drawing */
+const port = location.port ? ':' + location.port : '', byName = () => 'http://' + (st && st.address || 'sharpstereo.local') + port, byAddress = 'http://192.168.77.1' + port
+// only the speakers' own addresses become links: a network name in the text may look like one too.
+// They open in a new tab, so these instructions stay if this device is not on the right network yet.
+const linked = t => t.split(/(http:\/\/(?:sharpstereo(?:-[a-z0-9]+)?\.local|192\.168\.77\.1)(?::\d+)?(?![\w.:\/@-]*[\w\/@]))/).map((x, i) => i % 2 ? Object.assign(document.createElement('a'), {href: x, textContent: x, target: '_blank', rel: 'noopener'}) : x)
+function notes() {
+  const n = [], s = st
+  if (flashed) n.push([flashed, ''])
+  if (moving) n.push([moving.title, moving.how])
+  else if (lost > 2) n.push(['No answer from the speakers', 'If they just changed networks, connect this device to the same one. In standalone mode that is ' + (s ? s.standalone.ssid : 'SharpStereo') + '. Then open ' + byName() + ', or ' + byAddress + ' in standalone mode.'])
+  if (s && lost < 3) {
+    const p = x => s.problems.includes(x), j = s.wifi_job
+    if (s.role === 'follower') n.push(p('first-speaker-missing') ? ['This is the second speaker, and the first one is missing', 'Settings are changed on the first speaker. Switch it on; this page opens it by itself.'] : ['This is the second speaker', 'Opening the first one…'])
+    if (s.role === 'undecided') n.push(['The speakers are looking for each other', 'This takes about two minutes the first time. Keep both on.'])
+    if (j.state === 'running') n.push(['Trying ' + j.ssid + '…', ''])
+    if (j.state === 'failed' && j.seconds_ago < 600) n.push(wifiError(j.error, j.ssid))
+    if (j.state === 'ok' && j.seconds_ago < 60) n.push(['Connected to ' + j.ssid, ''])
+    if (p('home-wifi-unavailable')) n.push([s.home.ssid + ' is not available', (s.home.last_error ? wifiError(s.home.last_error, s.home.ssid)[1] + ' ' : '') + 'The speakers run their own network meanwhile and keep trying. Press Local to try now, or choose another network below.'])
+    if (p('own-network-failed')) n.push(['The speakers\' own network did not start', 'The speakers stayed on your home Wi-Fi.'])
+    if (p('second-speaker-missing')) n.push(['The second speaker is missing', 'Check that it is on. If you changed the Wi-Fi while it was off, switch to standalone once: it joins there and learns the change.'])
+    if (p('sound-not-working')) n.push(['Sound could not be started', 'Restart both speakers. If that does not help, download the reports below.'])
+    if (p('bluetooth-not-connected-to-pair')) n.push(['Bluetooth plays on one speaker only', 'AirPlay works on both. The report below shows why.'])
+    if (p('different-versions')) n.push(['The speakers run different versions', 'Update both to the same one.'])
+    if (p('default-password') && s.role === 'leader') n.push(['The speakers\' own network still has its first password', 'Anyone who knows these speakers can join it. Choose your own password below.'])
+    if (p('phone-still-connected')) n.push(['The phone is still connected', 'Disconnect it in its own Bluetooth settings. Then another one can pair.'])
+    if (p('led-unknown') && s.playing !== undefined && s.role !== 'undecided') n.push(['The light does not show the mode', 'This speaker\'s light is wired differently.'])
+  }
+  const key = JSON.stringify(n), box = $('notes')
+  if (box.dataset.key === key) return
+  box.dataset.key = key
+  box.replaceChildren(...n.map(([a, b]) => {
+    const d = document.createElement('div'), t = document.createElement('b')
+    d.className = 'note'; t.textContent = a; d.append(t, ...linked(b))
+    return d
+  }))
+}
+function draw(s) {
+  st = s; lost = 0
+  const lead = s.role === 'leader', n = s.network
+  text('name', s.name); document.title = s.name
+  const where = {home: 'On ' + s.home.ssid, standalone: 'On its own network, ' + s.standalone.ssid, fallback: 'On its own network for now, ' + s.standalone.ssid, connecting: 'Changing networks…', offline: 'Not connected'}[n.state]
+  const what = s.playing === 'airplay' ? ', playing AirPlay' : s.playing === 'bluetooth' ? ', playing Bluetooth' : ''
+  $('status').replaceChildren(Object.assign(document.createElement('span'), {className: 'dot' + (n.state === 'home' || n.state === 'standalone' ? '' : ' bad')}), where + what)
+  for (const id of ['s-mode', 's-sound', 's-wifi', 's-own']) show(id, lead)
+  show('s-speakers', true)
+  $('m-local').setAttribute('aria-pressed', s.mode === 'local'); $('m-standalone').setAttribute('aria-pressed', s.mode === 'standalone')
+  text('m-local-t', s.home.configured ? 'Uses ' + s.home.ssid : 'Choose your home Wi-Fi first')
+  text('m-own-t', 'Makes its own network, ' + s.standalone.ssid)
+  text('home-t', s.home.configured ? 'The speakers know ' + s.home.ssid + '.' : 'Not set yet.')
+  show('forget', s.home.configured)
+  const o = s.other_speaker
+  text('sp-1', (lead ? 'First speaker' : 'This speaker') + (n.ip ? ', ' + n.ip : ''))
+  text('sp-2', o.online ? 'Second speaker, ' + o.ip : o.known ? 'Second speaker, not connected' : 'Second speaker, not seen yet')
+  $('sp-2').parentNode.hidden = !lead
+  $('id-2').disabled = !o.online
+  for (const id of ['rename', 'pair', 'new-name']) for (const e of [$(id), ...$(id).querySelectorAll('*')]) e.disabled = !lead
+  show('rep-2', lead && o.online); if (o.online) $('rep-2').href = 'http://' + o.ip + '/api/v1/report'
+  if (document.activeElement !== $('new-name')) $('new-name').value = s.name
+  if (!$('own-d').open) $('own-ssid').value = s.standalone.ssid
+  text('ver', 'Version ' + s.version)
+  text('addr', s.address ? 'On your home Wi-Fi, this page is at http://' + s.address : '')
+  if (moving && moving.done(s)) moving = null
+  if (Date.now() - touched > 1500) sound(s.sound)
+  drawMine()
+  notes()
+}
+const db = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v)
+function sound(x) {
+  if (!$('eq').children.length) x.frequencies_hz.forEach((f, i) => {
+    const l = document.createElement('label'), o = document.createElement('output'), r = document.createElement('input')
+    Object.assign(r, {type: 'range', min: -10, max: 10, step: 1})
+    r.setAttribute('aria-label', f + ' Hz')
+    r.addEventListener('input', () => { if (!$('eq-on').checked) $('eq-on').checked = true; labels(); push() })
+    r.addEventListener('dblclick', () => { r.value = 0; labels(); push() })
+    l.append(o, r, f < 1000 ? '' + f : f / 1000 + 'k')
+    $('eq').append(l)
+  })
+  bands().forEach((r, i) => { r.value = x.gains_db[i] })
+  $('eq-on').checked = x.eq_enabled; $('balance').value = x.balance; $('swap').checked = x.swap; $('latency').value = x.bluetooth_delay_ms
+  const ap = $('ap-delay'), ms = '' + x.airplay_delay_ms
+  if (x.airplay_delay_ms && ![...ap.options].some(o => o.value === ms)) ap.add(new Option(ms / 1000 + ' s', ms))
+  ap.value = ms
+  labels()
+}
+const bands = () => [...$('eq').querySelectorAll('input')]
+function labels() {
+  bands().forEach(r => { r.previousSibling.textContent = db(+r.value) })
+  $('eq').style.opacity = $('eq-on').checked ? 1 : .5
+  for (const b of document.querySelectorAll('#presets button, #mine button')) b.setAttribute('aria-pressed', !deleting && $('eq-on').checked && b.gains.every((g, i) => Math.round(g) === +bands()[i].value))
+  const b = +$('balance').value
+  text('bal-t', b ? Math.abs(b) + '% ' + (b < 0 ? 'left' : 'right') : 'Centre')
+  text('lat-t', $('latency').value + ' ms')
+}
+function push() {
+  touched = Date.now()
+  if (soundTimer) return
+  soundTimer = setTimeout(async () => {
+    const b = {eq_enabled: $('eq-on').checked, gains_db: bands().map(r => +r.value), balance: +$('balance').value, swap: $('swap').checked, bluetooth_delay_ms: +$('latency').value, airplay_delay_ms: +$('ap-delay').value}
+    const at = touched
+    await send('sound', b)
+    soundTimer = 0
+    if (touched !== at) push()
+  }, 120)
+}
+
+/* ---- actions */
+$('ap-delay').addEventListener('change', push)
+// under a finger the balance sticks to the centre; keys and screen readers still reach every step
+let dragging = false
+for (const e of ['pointerdown', 'touchstart']) $('balance').addEventListener(e, () => { dragging = true }, {passive: true})
+for (const e of ['change', 'keydown', 'blur']) $('balance').addEventListener(e, () => { dragging = false })
+$('balance').addEventListener('input', () => { if (dragging && Math.abs($('balance').value) <= 5) $('balance').value = 0 })
+for (const id of ['eq-on', 'balance', 'swap', 'latency']) $(id).addEventListener('input', () => { labels(); push() })
+const presetButton = (n, g, click) => Object.assign(document.createElement('button'), {textContent: n, gains: g, onclick: click || (() => { bands().forEach((r, i) => { r.value = Math.round(g[i]) }); $('eq-on').checked = true; labels(); push() })})
+for (const [n, g] of Object.entries(presets)) $('presets').append(presetButton(n, g))
+
+// the user's own presets, kept by the speakers
+let deleting = false, replace = false, used = ''
+function drawMine() {
+  const l = st.sound.presets, key = JSON.stringify([l, deleting])
+  if ($('mine').dataset.key === key) return
+  if (!l.length && deleting) { deleting = false; drawMine(); return }
+  $('mine').dataset.key = key
+  $('mine').replaceChildren(...l.map(p => {
+    const b = presetButton(p.name, p.gains_db, deleting ? () => send('sound/presets', {name: p.name}, 'DELETE', 'keep-e') : null)
+    if (deleting) b.textContent = 'Delete ' + p.name; else b.addEventListener('click', () => { used = p.name })
+    return b
+  }))
+  show('mine', l.length); show('mine-h', l.length); show('del-open', l.length); show('presets', !deleting); show('keep-open', !deleting)
+  text('del-open', deleting ? 'Done' : 'Delete a preset')
+  labels()
+}
+const again = on => { replace = on; text('keep-save', on ? 'Replace it' : 'Save') }
+function keeping(on) { show('keep', on); show('keep-b', !on); again(false); text('keep-e', '') }
+$('del-open').onclick = () => { deleting = !deleting; text('keep-e', ''); drawMine() }
+$('keep-open').onclick = () => { keeping(true); $('keep-name').value = st.sound.presets.some(p => p.name === used) ? used : ''; $('keep-name').focus(); $('keep-name').select() }
+$('keep-no').onclick = () => keeping(false)
+$('keep-name').oninput = () => { again(false); text('keep-e', '') }
+$('keep').onsubmit = async e => {
+  e.preventDefault()
+  const n = $('keep-name').value.trim()
+  if (Object.keys(presets).some(p => p.toLowerCase() === n.toLowerCase())) { text('keep-e', n + ' is a built-in preset. Choose another name.'); return }
+  text('keep-e', '')
+  try { const j = await api('sound/presets', {name: n, gains_db: bands().map(r => +r.value), replace}); used = n; keeping(false); draw(j) }
+  catch (x) { text('keep-e', said(x)); again(x.api === 'preset-exists') }
+}
+function goOwn(title, name) {
+  moving = {title, how: 'Connect this device to ' + (name || st.standalone.ssid) + ', then open ' + byAddress + '. If it says there is no internet, stay connected.', done: s => s.mode === 'standalone' && s.network.state === 'standalone', at: Date.now()}
+}
+function goHome(name) {
+  moving = {title: 'The speakers are moving to ' + name, how: 'Connect this device to ' + name + ', then open ' + byName() + '. If they are not there after two minutes, go back to ' + st.standalone.ssid + ' and open ' + byAddress + '. It will say what went wrong.',
+    done: s => s.wifi_job.state === 'failed' || s.network.state === 'home' && s.home.ssid === name && s.wifi_job.state !== 'running' || s.network.state === 'fallback' && Date.now() - moving.at > 20000, at: Date.now()}
+}
+$('m-local').onclick = async () => {
+  if (!st.home.configured) { $('s-wifi').scrollIntoView({behavior: 'smooth'}); $('scan').click(); return }
+  if (st.network.state !== 'home' && await send('mode', {mode: 'local'})) { goHome(st.home.ssid); notes() }
+}
+$('m-standalone').onclick = async () => { if (st.mode !== 'standalone' && await send('mode', {mode: 'standalone'})) { goOwn('The speakers are starting their own network'); notes() } }
+
+function pick(name, secure) {
+  show('join', true)
+  $('ssid').value = name; $('pw').value = ''; text('join-e', '')
+  $('pw').closest('label').hidden = secure === false
+  $(name ? 'pw' : 'ssid').focus()
+}
+$('other-net').onclick = () => { show('nets', false); picking = false; pick('') }
+$('scan').onclick = async () => {
+  show('join', false); show('nets', true); picking = true
+  $('nets').replaceChildren(Object.assign(document.createElement('li'), {textContent: st.playing ? 'Listening for networks… This takes about half a minute while music plays.' : 'Listening for networks…', className: 'row soft'}))
+  try { await api('networks/scan', {}) } catch (e) { if (!e.api) { flash(said(e)); return } }
+  for (let i = 0; i < 40 && picking; i++) {
+    await new Promise(r => setTimeout(r, 1500))
+    try { const l = await api('networks'); if (!l.scanning && picking) { list(l.networks); return } } catch (e) {}
+  }
+  if (picking) list([])
+}
+function list(l) {
+  const rows = l.map(n => {
+    const li = document.createElement('li'), b = document.createElement('button'), a = document.createElement('span'), c = document.createElement('span')
+    a.textContent = n.ssid; c.className = 'soft'
+    c.textContent = !n.supported ? 'Not supported' : (n.signal_dbm > -60 ? 'Strong' : n.signal_dbm > -75 ? 'Medium' : 'Weak') + (n.secure ? '' : ', open')
+    b.disabled = !n.supported; b.append(a, c)
+    b.onclick = () => { show('nets', false); picking = false; pick(n.ssid, n.secure) }
+    li.append(b); return li
+  })
+  if (!rows.length) rows.push(Object.assign(document.createElement('li'), {textContent: 'No networks heard. Try again, or type the name.', className: 'row soft'}))
+  $('nets').replaceChildren(...rows)
+}
+$('pw-show').onchange = () => { $('pw').type = $('pw-show').checked ? 'text' : 'password' }
+$('join').onsubmit = async e => {
+  e.preventDefault()
+  const n = $('ssid').value
+  if (await sendNet('join', 'wifi', {ssid: n, password: $('pw').value}, 'join-e')) { $('pw').value = ''; show('join', false); goHome(n); notes(); scrollTo({top: 0, behavior: 'smooth'}) }
+}
+$('own').onsubmit = async e => {
+  e.preventDefault()
+  const n = $('own-ssid').value, on = st.network.state !== 'home'
+  if (await sendNet('own', 'standalone', {ssid: n, password: $('own-pw').value}, 'own-e')) {
+    $('own-pw').value = ''; $('own-d').open = false
+    if (on) { goOwn('The speakers\' own network is restarting with the new password', n); moving.done = s => Date.now() - moving.at > 6000 && s.network.state !== 'connecting' } else flash('Saved')
+    notes()
+  }
+}
+let sure = 0
+$('forget').onclick = async () => {
+  if (Date.now() - sure > 4000) { sure = Date.now(); $('forget').textContent = 'Press again to forget'; setTimeout(() => { $('forget').textContent = 'Forget' }, 4000); return }
+  const was = st.mode
+  if (await send('wifi', {}, 'DELETE') && was === 'local') { goOwn('The speakers are starting their own network'); notes() }
+}
+$('rename').onsubmit = async e => { e.preventDefault(); if (await send('sound', {name: $('new-name').value.trim()}, 'POST', 'rename-e')) { $('new-name').blur(); flash('Saved') } }
+$('id-1').onclick = () => send('identify', {speaker: 'this'})
+$('id-2').onclick = () => send('identify', {speaker: 'other'})
+$('pair').onclick = async () => { if (await send('bluetooth/release', {})) flash('Now choose the speaker in your phone\'s Bluetooth settings') }
+
+async function tick() {
+  try {
+    const s = await api('state')
+    if (s.role === 'follower' && !s.problems.includes('first-speaker-missing') && s.other_speaker.ip) location.href = 'http://' + s.other_speaker.ip + '/'
+    draw(s)
+  } catch (e) { lost++; if (lost > 2) $('status').replaceChildren(Object.assign(document.createElement('span'), {className: 'dot bad'}), 'No answer'); notes() }
+  setTimeout(tick, document.hidden ? 5000 : 2000)
+}
+tick()
+</script>
+</body>
+</html>

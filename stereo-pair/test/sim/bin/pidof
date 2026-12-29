@@ -1,0 +1,2 @@
+#!/bin/bash
+r=1; for p in $(ip netns pids ${NS}sp$SP); do [ "$(cat /proc/$p/comm 2>/dev/null)" = "$1" ] && echo $p && r=0; done; exit $r

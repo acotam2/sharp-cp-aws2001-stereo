@@ -1,0 +1,5 @@
+# Which backup should be put back? Write the name of its folder in speaker-backups after the = sign:
+#   RESTORE=a1b2c3
+# For two speakers write both names with a space between them. Each speaker takes only its own backup,
+# and its name disappears from here when it is done, so nothing happens twice.
+RESTORE=

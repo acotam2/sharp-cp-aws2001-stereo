@@ -1,0 +1,25 @@
+general = {
+  name = "@NAME@";
+  output_backend = "blockaudio";
+  mdns_backend = "tinysvcmdns";
+  interface = "@NET@";
+  ignore_volume_control = "yes";
+  audio_backend_buffer_desired_length_in_seconds = @EARLY@;
+  resend_control_first_check_time = 0.04;
+  resend_control_check_interval_time = 0.08;
+  resend_control_last_check_time = 0.02;
+  run_this_when_volume_is_set = "@DIR@/volume.sh ";
+};
+blockaudio = {
+  name = "/tmp/stereo.pipe";
+  output_rate = 44100;
+  output_format = "S16_LE";
+  output_channels = 2;
+};
+latencies = {
+  default = @FRAMES@;
+};
+sessioncontrol = {
+  allow_session_interruption = "yes";
+  session_timeout = 60;
+};

@@ -1,0 +1,7 @@
+f067dbba9376e5bbbb417b77751d2a9f2f277c54fb3a2b5c023cc2c7dfb4e3c1  alsa-lib-1.2.12.tar.gz  https://github.com/alsa-project/alsa-lib/archive/refs/tags/v1.2.12.tar.gz
+f117507dc501f2a6c11f9241d8d0c3213846cfad91764361af37befd6b6c523d  ffmpeg-7.1.1.tar.gz  https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n7.1.1.tar.gz
+545166d6cac037744381d1e9cc5a5405094e7bfad16a411699bcff40bbb31ee7  libconfig-1.7.3.tar.gz  https://github.com/hyperrealm/libconfig/releases/download/v1.7.3/libconfig-1.7.3.tar.gz
+e4dbcf86a4fb31506482888560f02b161e0ecfb82fee0643abcfc86abee5817e  mbedtls-2.28.9.tar.gz  https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/v2.28.9.tar.gz
+6eb40d650526cb9fe63eb4415bcecdf9cf306f7556e77eff689abc5a44670060  popt-1.19.tar.gz  https://github.com/rpm-software-management/popt/archive/refs/tags/popt-1.19-release.tar.gz
+4f64fa88742f980be8fb376938f8a5d5eab535bfb042da3184074d5ec7d0909e  shairport-sync-5.9.tar.gz  https://github.com/mikebrady/shairport-sync/archive/refs/tags/5.9.tar.gz
+01b0f7b51b694b2553c3f315f9aaa999722a4ecb3fa9387e31ed7361e9df5042  libgcc1_6.0.1-0ubuntu1_armhf.deb  http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gccgo-6/libgcc1_6.0.1-0ubuntu1_armhf.deb

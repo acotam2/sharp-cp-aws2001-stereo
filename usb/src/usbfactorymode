@@ -1,0 +1,24 @@
+#!/bin/sh
+# The speaker's stock start script (/etc/init.d/S10factorymode) runs this file as root when a
+# USB stick is plugged in at power-on. It only moves the work into memory, so that the stick can
+# be released later, and starts it there.
+PATH=/bin:/sbin:/system/bin:/vendor/bin:/system/vendor/bin:$PATH
+# as in the stock /system/etc/profile, which only login shells read
+LD_LIBRARY_PATH=/lib:/system/lib:/vendor/lib:/ext/lib:/system/lib/mva/
+export LD_LIBRARY_PATH
+export PATH
+killall S10factorymode 2>/dev/null # it would otherwise loop without a pause and write to this file
+[ -e /tmp/.stereo-stick-active ] && exit 0
+touch /tmp/.stereo-stick-active
+HERE=${0%/*}
+RUN=/tmp/stereo-stick
+mkdir -p $RUN/mnt
+for f in stick.sh lib.sh ok.wav fail.wav; do cp "$HERE/stereo/$f" $RUN/; done
+cd /
+if [ -s $RUN/stick.sh ] && [ -s $RUN/lib.sh ]; then
+  setsid sh $RUN/stick.sh "$HERE" </dev/null >/tmp/stereo-stick.log 2>&1 &
+elif [ -x /data/stereo/boot.sh ]; then
+  # damaged stick: carry on with the installed version, if there is one
+  setsid sh /data/stereo/boot.sh nostick </dev/null >/dev/null 2>&1 &
+fi
+exit 0

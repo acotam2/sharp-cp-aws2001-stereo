@@ -1,0 +1,4 @@
+#!/bin/bash
+# Stand-in for the stock software: loads the amplifier when a phone connects and switches the three LED pins
+o=; while :; do s=$(cat $STATE 2>/dev/null); if [ "$s" != "$o" ]; then o=$s
+  case $s in CONNECTED) echo 0 > $GPIO/gpio34/value; echo 1 > $GPIO/gpio44/value; sleep 1; echo UNMUTE > $AMP ;; *) echo 1 > $GPIO/gpio34/value; echo 0 > $GPIO/gpio44/value; echo MUTE > $AMP ;; esac; fi; sleep 0.2; done

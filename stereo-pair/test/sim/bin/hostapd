@@ -1,0 +1,6 @@
+#!/bin/bash
+[ -f "$WORLD/apfail.$SP" ] && { echo "ap0: interface state UNINITIALIZED->DISABLED"; exit 1; }
+ip netns exec ${NS}air ip link set a$SP master br-own
+{ sed -n 's/^ssid=//p' "$1"; sed -n 's/^wpa_psk=//p' "$1"; } > $WORLD/own.$SP
+trap 'rm -f $WORLD/own.$SP; ip netns exec ${NS}air ip link set a$SP nomaster; exit 0' TERM INT
+while :; do sleep 0.2; done

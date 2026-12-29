@@ -1,0 +1,9 @@
+#!/bin/sh
+echo "mount $*" >> /host/trace
+# never let a remount reach this PC's own disk
+case "$*" in "-o remount,r"?" /data"|"-o remount,r"?" /system"|"-o remount,r"?" /system/etc") exit 0 ;; esac
+if [ -e /host/spoil ] && [ "$3 $4" = "-o ro" ]; then # a stick that stores something wrong, once
+  rm /host/spoil; busybox mount -t ext4 "$5" "$6"; echo x >> "$(ls -d "$6"/speaker-backups/*-unfinished)/mtd3.bin"; busybox umount "$6"
+fi
+if [ "$1 $2" = "-t vfat" ]; then shift 2; exec busybox mount -t ext4 "$@"; fi
+exec busybox mount "$@"

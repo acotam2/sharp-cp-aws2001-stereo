@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "umount $*" >> /host/trace; exec busybox umount "$@"

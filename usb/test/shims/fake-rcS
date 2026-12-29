@@ -1,0 +1,10 @@
+#!/bin/sh
+# order of events as in the stock rcS: mount the stick, start S??*, then the sound programs
+: > /host/trace; rm -f /host/events
+mount -t vfat /dev/block/sda1 /mnt/usb
+telnetd-fake & 
+for i in /etc/init.d/S??*; do [ -f "$i" ] && $i start; done
+ui_manager.bin &
+sleep 1
+[ "$PLAYER" = none ] || { touch /tmp/tracer_a2dp_player.bin.123; a2dp_player.bin & }
+n=0; while :; do sleep 5; n=$((n+1)); A=/tmp/stereo-app/app; [ -d $A ] || A=$(ls -d /data/stereo/v-*/app 2>/dev/null); { $A/speakerd health && echo "web page answers"; pidof telnetd >/dev/null && echo "telnetd still runs"; tail -n 5 /tmp/stereo-run/speakerd.log /tmp/stereo-run/audio.log /tmp/stereo-boot.log; } > /host/after 2>&1; done

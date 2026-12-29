@@ -1,0 +1,6 @@
+#!/bin/sh
+# counts the syncs; at number $CUT the power goes: everything is killed on the spot
+N=$(( $(grep -c ^sync /host/trace) + 1 ))
+echo "sync $N." >> /host/trace; busybox sync
+[ "$N" = "$CUT" ] && { echo "cut" >> /host/trace; exec busybox kill -9 -1; }
+exit 0

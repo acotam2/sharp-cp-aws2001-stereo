@@ -1,0 +1,2 @@
+#!/bin/bash
+case "$*" in *status) [ -f "$WORLD/own.$SP" ] && echo state=ENABLED ;; *all_sta) for f in $WORLD/sta.*; do [ -f "$f" ] && echo 02:00:00:00:00:02; done ;; esac

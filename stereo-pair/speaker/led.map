@@ -1,0 +1,4 @@
+# The RGB LED hangs on three PWM outputs: colour, file, value for on, value for off
+R /sys/class/pwm/pwmchip0/pwm13/duty_cycle 5000 0
+G /sys/class/pwm/pwmchip0/pwm14/duty_cycle 5000 0
+B /sys/class/pwm/pwmchip0/pwm15/duty_cycle 5000 0

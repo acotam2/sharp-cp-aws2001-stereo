@@ -1,0 +1,4 @@
+#!/bin/sh
+# like the real one: "led error" blinks until it is stopped
+[ "$1" = health ] && exit 0
+echo "speakerd $*" >> /host/events; while :; do sleep 5; done

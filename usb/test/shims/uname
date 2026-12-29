@@ -1,0 +1,2 @@
+#!/bin/sh
+case $1 in -r) echo "${KREL:-4.9.27-rt18}";; -v) cat /host/kver 2>/dev/null || echo "#66 SMP PREEMPT Fri Oct 20 18:35:42 CST 2023";; *) echo "Linux C4X 4.9.27-rt18 $(uname -v) armv7l";; esac

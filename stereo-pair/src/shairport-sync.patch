@@ -1,0 +1,24 @@
+--- a/player.c
++++ b/player.c
+@@ -5469,6 +5469,7 @@
+   debug_conn(3, conn, "do_flush: flush to %u.", timestamp);
+   pthread_mutex_lock(&conn->flush_mutex);
+   conn->flush_requested = 1;
++  conn->flush_output_flushed = 0; // every new request must reach the output device, too
+   conn->flush_rtp_timestamp = timestamp; // flush all packets up to, but not including, this one.
+   reset_input_flow_metrics(conn);
+ #ifdef CONFIG_METADATA
+--- a/rtp.c
++++ b/rtp.c
+@@ -646,8 +646,9 @@
+ 
+     request_number++;
+ 
+-    if (request_number <= 3)
+-      usleep(300000); // these are thread cancellation points
++    // the clock estimate should settle before the first audio is played, even with a short latency
++    if (request_number <= 10)
++      usleep(90000); // these are thread cancellation points
+     else
+       usleep(3000000);
+   }

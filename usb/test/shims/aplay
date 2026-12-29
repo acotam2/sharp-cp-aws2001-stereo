@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "sound ${3##*/} amp $(cat /etc/init.d/amp_state)" >> /host/events; sleep 1

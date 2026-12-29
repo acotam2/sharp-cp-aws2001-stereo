@@ -1,0 +1,21 @@
+# Settings for the USB stick. Lines starting with # are notes.
+
+# Which speaker is which:
+#   auto      the first speaker this stick is used in becomes the leader (left, the one your
+#             phone connects to), the second becomes the follower (right)
+#   leader    this stick always makes a leader
+#   follower  this stick always makes a follower
+# Using two sticks at the same time? Set one to leader and the other to follower, and give
+# both the same WIFI_NAME and WIFI_PASSWORD.
+ROLE=auto
+
+# Name of the speakers' own Wi-Fi network, up to 32 letters, digits and -. If you leave it empty,
+# the first speaker makes one up, such as SharpStereo-4F2K, and writes it here. With ROLE set to
+# leader or follower it is SharpStereo. The AirPlay name and the address follow from it:
+# Sharp Stereo 4F2K and http://sharpstereo-4f2k.local.
+# This is for the first start of a new pair. Later, change the names on the speakers' page.
+WIFI_NAME=
+
+# Password of the speakers' own Wi-Fi network, 8 to 63 letters and digits. If you leave it
+# empty, the first speaker makes one up and writes it here.
+WIFI_PASSWORD=

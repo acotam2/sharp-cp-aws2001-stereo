@@ -1,0 +1,4 @@
+#!/bin/sh
+# Starts the stereo software from /data/stereo. Deleting this file is enough to turn it off.
+[ "$1" = start ] && [ -x /data/stereo/boot.sh ] && { setsid sh /data/stereo/boot.sh </dev/null >/dev/null 2>&1 & }
+exit 0

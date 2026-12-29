@@ -1,0 +1,19 @@
+# Built by third-party/build.sh and usb/build.sh. Ready-made ones are in the releases.
+stereo-pair/speaker/shairport-sync
+stereo-pair/speaker/stereod
+stereo-pair/speaker/speakerd
+stereo-pair/speaker/lib/
+usb/tools/savetree
+usb/tools/puttree
+usb/dist/
+__pycache__/
+
+# Never publish these: they hold Sharp's software, Wi-Fi passwords, pairing keys and addresses
+*.bin
+*.log
+speaker-backups/
+speaker-report*
+stereo-report*
+# stand-ins for the tests, not Sharp's programs
+!usb/test/shims/*.bin
+!stereo-pair/test/sim/bin/*.bin
