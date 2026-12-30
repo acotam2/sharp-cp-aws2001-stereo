@@ -37,7 +37,7 @@ You need a PC and a USB stick that fits a micro-USB port, directly or with a USB
 | --- | --- | --- |
 | Portable version | 1.1.0 and earlier, on one pair | 1.1.1 |
 | Backup stick | Yes, on both speakers | 1.1.1 |
-| Install | 1.1.0, on both speakers | 1.1.1, with power cuts at each step |
+| Install | 1.1.1, on both speakers | 1.1.1, with power cuts at each step |
 | Uninstall, restore | Yes | 1.1.1, with power cuts at each step |
 | Updating an installed version | **Not yet** | 1.1.1, with power cuts at each step |
 
