@@ -41,7 +41,7 @@ You need a PC and a USB stick that fits a micro-USB port, directly or with a USB
 | Uninstall, restore | Yes | 1.1.1, with power cuts at each step |
 | Updating an installed version | **Not yet** | 1.1.1, with power cuts at each step |
 
-**1.1.1, the version you can download, has not run on a real speaker.** Its programs are byte for byte the 1.1.0 ones. Only the version number, the two kinds of reports and the notices in the packages changed.
+**1.1.1, the version you can download, has run on a real speaker only as an install version.** Its programs are byte for byte the 1.1.0 ones, where all scenarios were tested. Only the version number, the two kinds of reports and the notices in the packages changed.
 
 If you try it, please [open an issue](../../issues) and say how it went, also when everything worked.
 
